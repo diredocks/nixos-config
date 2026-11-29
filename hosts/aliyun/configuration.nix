@@ -17,7 +17,7 @@
   networking.firewall = {
     enable = true;
     allowedTCPPorts = [80 443];
-    allowedUDPPorts = [80 443 3478 41641];
+    allowedUDPPorts = [80 443 3478 41641 50565];
   };
   services.resolved.enable = false;
   networking.useDHCP = false;
