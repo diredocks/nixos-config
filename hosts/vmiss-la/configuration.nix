@@ -20,7 +20,6 @@
     allowedUDPPorts = [80 443 3478 41641 42770];
   };
 
-  # Tailscale peer relay listens on the same UDP port opened above.
   services.tailscale.relayServerPort = 42770;
   networking.useDHCP = false;
   networking.nameservers = [
