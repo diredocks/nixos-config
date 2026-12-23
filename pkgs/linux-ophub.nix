@@ -17,13 +17,13 @@
   runCommand,
   ...
 }: let
-  version = "6.12.115";
+  version = "6.12.123";
   modDirVersion = "${version}-ophub";
 
   # tarball of tarballs: boot-*, modules-*, dtb-rockchip-*, header-*
   src = fetchurl {
     url = "https://github.com/ophub/kernel/releases/download/kernel_stable/${version}.tar.gz";
-    hash = "sha256-NTZ71fH8xL0V+FY32gBg3VgnWIvI+NYHDSHc6jFDwZA=";
+    hash = "sha256-zBjDVkMkoXkki03nOiulPw3jKvygb6/p6zuDyxwT8lo=";
   };
 
   # nixos/modules/config/sysctl.nix greps the kernel's .config
