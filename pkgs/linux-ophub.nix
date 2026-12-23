@@ -7,7 +7,7 @@
 # pkgs/linux-ophub/config from the same tarball -- installPhase cmp's it, so a
 # stale copy fails the build:
 #   tar -xzf <tarball> && tar -xzOf <version>/boot-<modDirVersion>.tar.gz \
-#     config-<modDirVersion> > pkgs/linux-ophub/config
+#     ./config-<modDirVersion> > pkgs/linux-ophub/config
 # ophub keeps only the last few patch releases per series, so old URLs 404 --
 # keep the tarball in your own cache (cachix / `nix copy`) to keep pins working.
 {
@@ -29,7 +29,7 @@
   # nixos/modules/config/sysctl.nix greps the kernel's .config
   configfile = runCommand "linux-ophub-${version}.config" {} ''
     tar -xzf ${src}
-    tar -xzOf ${version}/boot-${modDirVersion}.tar.gz config-${modDirVersion} > $out
+    tar -xzOf ${version}/boot-${modDirVersion}.tar.gz ./config-${modDirVersion} > $out
   '';
 in
   stdenvNoCC.mkDerivation {
