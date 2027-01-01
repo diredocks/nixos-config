@@ -19,6 +19,7 @@ helpers/               # LT: shared library injected into every module
   fn/ls.nix            # LT.ls <dir>: list .nix files in a dir
   fn/secrets.nix       # secret auto-discovery
   default.nix          # assembles the above into LT
+secrets/               # repo-level secrets shared by every host
 hosts/<name>/          # one dir per machine
   host.nix             # metadata: system, tags, stateVersion, sshHostKeys, trustedUsers
   configuration.nix    # host-specific settings + hardware imports
@@ -42,7 +43,9 @@ justfile               # rebuild/deploy/update/format commands
 
 ## What to do and how
 
-**Add a host.** Create `hosts/<name>/host.nix` and `configuration.nix`; only `host.nix` needs metadata:
+### Add a host
+
+Create `hosts/<name>/host.nix` and `configuration.nix`; only `host.nix` needs metadata:
 
 ```nix
 {...}: {
@@ -57,20 +60,26 @@ justfile               # rebuild/deploy/update/format commands
 
 The role module is auto-selected from tags, so don't import `nixos/{client,server,minimal}.nix`. `configuration.nix` holds only host-specific settings plus `./hardware/...` imports; a `hardware/disko.nix` enables `disko`. `hosts/<name>` is picked up by `readDir`.
 
-**Add an app/component.** Drop a `.nix` file into the right directory — `LT.ls` imports it automatically:
+### Add an app/component
+
+Drop a `.nix` file into the right directory — `LT.ls` imports it automatically:
 - Always: `nixos/minimal-apps`, `nixos/minimal-components`
 - Clients: `nixos/client-components`; servers: `nixos/server-apps`
 - Home-manager: `home/common-apps` (all), `home/client-apps` (clients only)
 
 Opt-in modules (`nixos/optional-apps`, `home/optional-apps`) are **not** auto-imported — import them explicitly.
 
-**Use `LT`.** Every module receives `LT`; prefer it over hardcoding:
+### Use `LT`
+
+Every module receives `LT`; prefer it over hardcoding:
 - `LT.user`, `LT.userHome`, `LT.tags.{client,server}`
 - `LT.ls ./dir` — import all `.nix` files in a directory
 - `LT.hosts.<name>` / `LT.this` / `LT.otherHosts` / `LT.hostsWithTag <tag>`
 - `LT.keys.<user>`, `LT.this.{trustedUsers,trustedUserKeys,trustedKeys}`
 
-**Secrets.** A host's `trustedUsers` grants both SSH login and decryption; ciphertext lives in `hosts/<name>/secrets/` and needs no declaration at the usage site:
+### Secrets
+
+A host's `trustedUsers` grants both SSH login and decryption; ciphertext needs no declaration at the usage site:
 
 ```nix
 let secret = config.age.secrets."magpie.key"; in {
@@ -81,9 +90,12 @@ let secret = config.age.secrets."magpie.key"; in {
 - Any regular file in `hosts/<name>/secrets/` (not `*.nix`/`*.md`) becomes `config.age.secrets."<file name>"`.
 - `owner`/`group`/`mode`/`path`/`symlink` overrides go in `hosts/<name>/secrets/default.nix` (imported implicitly).
 - Recipients = `trustedUsers` keys (`helpers/keys.nix`) + the host's `sshHostKeys`. After changing either, or adding a file: `just secrets rekey` (regenerates `agenix-rules.nix` from the repo root, then re-encrypts); `just secrets check` verifies.
+- Repo-level secrets live in `secrets/` (no host dir): each file becomes `config.age.secrets."<file name>"` on **every** host, encrypted to the union of all hosts' `trustedKeys`. Create/edit with `just secrets edit secrets/<file>` (host secrets: `just secrets edit hosts/<name>/secrets/<file>`).
 - Never commit plaintext secrets.
 
-**Custom package.** Drop `pkgs/<name>.nix` — auto-imported as `pkgs.<name>` and exposed by the overlay.
+### Custom package
+
+Drop `pkgs/<name>.nix` — auto-imported as `pkgs.<name>` and exposed by the overlay.
 
 ## Commands
 
@@ -94,7 +106,7 @@ just update
 just fmt
 just secrets rekey
 just secrets check
-just secrets edit <name> <file>
+just secrets edit <path>
 just proxy set / unset
 ```
 

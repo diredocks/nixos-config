@@ -2,21 +2,27 @@
 rules:
   @{ nix eval --raw .#agenixRules; echo; } > agenix-rules.nix
 
-# Create or edit a secret.
-edit host file:
+# Create or edit a secret, e.g. `secrets/foo` or `hosts/tpm312/secrets/foo`.
+edit path:
   #!/usr/bin/env bash
   set -Eeuo pipefail
-  host={{quote(host)}}
-  file={{quote(file)}}
+  path={{quote(path)}}
+  path=${path#./}
+  base=${path##*/}
 
-  [[ $host != */* && -f "hosts/$host/host.nix" ]] \
-    || { echo "error: unknown host '$host'" >&2; exit 1; }
+  if ! [[ $path =~ ^secrets/[^/]+$ || ($path =~ ^hosts/[^/]+/secrets/[^/]+$ && -f ${path%/secrets/*}/host.nix) ]]; then
+    echo "error: path must be 'secrets/<file>' or 'hosts/<host>/secrets/<file>'" >&2
+    exit 1
+  fi
 
-  path="hosts/$host/secrets/$file"
+  if [[ $base == .* || $base == *.nix || $base == *.md ]]; then
+    echo "error: '$path' is ignored by secret discovery (dotfile, .nix or .md)" >&2
+    exit 1
+  fi
 
   if [[ ! -s $path ]]; then
     # A placeholder seeds the rules entry, but `agenix -e` chokes on empty files.
-    mkdir -p -- "hosts/$host/secrets"
+    mkdir -p -- "${path%/*}"
     : > "$path"
     git add -N -- "$path"
     just secrets rules

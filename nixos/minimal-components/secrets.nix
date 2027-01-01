@@ -7,6 +7,8 @@
 in {
   imports = lib.optional (builtins.pathExists override) override;
 
-  # One `age.secrets."<file name>"` per file in `LT.this.secretsPath`.
-  age.secrets = LT.secrets.mk LT.this.secretsPath;
+  # Files in `secrets/` are shared by all hosts; host-specific wins.
+  age.secrets =
+    LT.secrets.mk LT.sharedSecretsPath
+    // LT.secrets.mk LT.this.secretsPath;
 }

@@ -6,11 +6,20 @@
     inherit lib inputs;
   };
 
-  rules = lib.concatMapAttrs (_: host:
-    lib.mapAttrs' (
-      file: _: lib.nameValuePair "${host.secretsDir}/${file}" {publicKeys = host.trustedKeys;}
-    ) (LT.secrets.discover host.secretsPath))
-  LT.hosts;
+  hostRules =
+    lib.concatMapAttrs (_: host:
+      lib.mapAttrs' (
+        file: _: lib.nameValuePair "${host.secretsDir}/${file}" {publicKeys = host.trustedKeys;}
+      ) (LT.secrets.discover host.secretsPath))
+    LT.hosts;
+
+  # Shared secrets: encrypted to the union of all hosts' recipients.
+  sharedKeys = lib.unique (lib.concatMap (host: host.trustedKeys) (lib.attrValues LT.hosts));
+  sharedRules = lib.mapAttrs' (
+    file: _: lib.nameValuePair "secrets/${file}" {publicKeys = sharedKeys;}
+  ) (LT.secrets.discover LT.sharedSecretsPath);
+
+  rules = hostRules // sharedRules;
 in {
   # `just secrets-rules` writes this to agenix-rules.nix, which agenix reads from
   # the repo root (paths above are relative to it).

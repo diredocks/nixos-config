@@ -5,6 +5,7 @@
   inputs,
   self ? null,
   hostsBase ? ../hosts,
+  sharedSecretsPath ? ../secrets,
   hostName ? throw "helpers: pass `hostName` to use LT.this",
   ...
 }: let
@@ -23,6 +24,7 @@
       inputs
       self
       hostsBase
+      sharedSecretsPath
       ;
 
     constants = call ./constants.nix;

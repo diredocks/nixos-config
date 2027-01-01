@@ -31,6 +31,11 @@
         "gaokun3.cachix.org-1:ikL6EofK55QEwKucrUo44SPKewscvAMJr7ibBxJtIsI="
       ];
     };
+    # GitHub token from the shared `nix-access-tokens` secret.
+    extraOptions = ''
+      !include ${config.age.secrets."nix-access-tokens".path}
+    '';
+
     channel.enable = false;
 
     registry = lib.mapAttrs (_: flake: {inherit flake;}) flakeInputs;
