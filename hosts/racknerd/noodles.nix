@@ -24,7 +24,5 @@ in {
     "${psk.file}"
   ];
 
-  networking.firewall.allowedUDPPorts = [19132];
-
   environment.systemPackages = [config.services.noodles.server.package];
 }

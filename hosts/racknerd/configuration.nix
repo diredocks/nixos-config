@@ -13,7 +13,6 @@
     ./hardware/hardware-configuration.nix
     ./nginx.nix
     ./rclone.nix
-    ./sing-box.nix
     ./vaultwarden.nix
     ./vaultwarden-backup.nix
     ./noodles.nix
@@ -22,7 +21,7 @@
   networking.firewall = {
     enable = true;
     allowedTCPPorts = [80 443];
-    allowedUDPPorts = [80 443 3478 41641 34030];
+    allowedUDPPorts = [80 443 3478 41641 34030 19132];
   };
 
   services.tailscale.relayServerPort = 34030;
