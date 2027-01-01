@@ -6,6 +6,24 @@
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPHnX2qRjL9PX/LalAMnMNJltUq9sw4C8bP9Ee0nH4wZ"
     ];
   };
+  "hosts/racknerd/secrets/noodles-psk" = {
+    publicKeys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFXn0O9OwDImP05mnIzbSmGdNdcg7HJ3wpdBRIi+TEwA leo@probook-nix"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPHnX2qRjL9PX/LalAMnMNJltUq9sw4C8bP9Ee0nH4wZ"
+    ];
+  };
+  "hosts/racknerd/secrets/noodles-server.key" = {
+    publicKeys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFXn0O9OwDImP05mnIzbSmGdNdcg7HJ3wpdBRIi+TEwA leo@probook-nix"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPHnX2qRjL9PX/LalAMnMNJltUq9sw4C8bP9Ee0nH4wZ"
+    ];
+  };
+  "hosts/racknerd/secrets/noodles-server.toml" = {
+    publicKeys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFXn0O9OwDImP05mnIzbSmGdNdcg7HJ3wpdBRIi+TEwA leo@probook-nix"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPHnX2qRjL9PX/LalAMnMNJltUq9sw4C8bP9Ee0nH4wZ"
+    ];
+  };
   "hosts/racknerd/secrets/racknerd-sb-config.json" = {
     publicKeys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFXn0O9OwDImP05mnIzbSmGdNdcg7HJ3wpdBRIi+TEwA leo@probook-nix"
@@ -25,6 +43,24 @@
     ];
   };
   "hosts/tpm312/secrets/magpie.key" = {
+    publicKeys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFXn0O9OwDImP05mnIzbSmGdNdcg7HJ3wpdBRIi+TEwA leo@probook-nix"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ0s6WCEcezVSQew2Q1d8X/QVG1KBAGeX8TaUQQt8oLD"
+    ];
+  };
+  "hosts/tpm312/secrets/noodles-client.key" = {
+    publicKeys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFXn0O9OwDImP05mnIzbSmGdNdcg7HJ3wpdBRIi+TEwA leo@probook-nix"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ0s6WCEcezVSQew2Q1d8X/QVG1KBAGeX8TaUQQt8oLD"
+    ];
+  };
+  "hosts/tpm312/secrets/noodles-client.toml" = {
+    publicKeys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFXn0O9OwDImP05mnIzbSmGdNdcg7HJ3wpdBRIi+TEwA leo@probook-nix"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ0s6WCEcezVSQew2Q1d8X/QVG1KBAGeX8TaUQQt8oLD"
+    ];
+  };
+  "hosts/tpm312/secrets/noodles-psk" = {
     publicKeys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFXn0O9OwDImP05mnIzbSmGdNdcg7HJ3wpdBRIi+TEwA leo@probook-nix"
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ0s6WCEcezVSQew2Q1d8X/QVG1KBAGeX8TaUQQt8oLD"

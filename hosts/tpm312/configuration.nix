@@ -6,6 +6,7 @@
     ./sing-box.nix
     ./magpie.nix
     ./immich.nix
+    ./noodles.nix
   ];
 
   networking.networkmanager.enable = true;

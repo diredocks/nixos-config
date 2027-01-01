@@ -346,6 +346,26 @@
         "type": "github"
       }
     },
+    "noodles": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798815009,
+        "narHash": "sha256-Nj5Ip2UkIVnyUD8BxdcfS9y6BRPo0q8m95vNwubnWrs=",
+        "owner": "diredocks",
+        "repo": "noodles",
+        "rev": "424098e0787fa6cbc7eb9e8b6f25e74822ab760e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "diredocks",
+        "repo": "noodles",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agenix": "agenix",
@@ -359,7 +379,8 @@
         "inputactions-overlay": "inputactions-overlay",
         "lazyvim": "lazyvim",
         "llm-agents": "llm-agents",
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs_2",
+        "noodles": "noodles"
       }
     },
     "systems": {

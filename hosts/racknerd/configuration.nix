@@ -16,6 +16,7 @@
     ./sing-box.nix
     ./vaultwarden.nix
     ./vaultwarden-backup.nix
+    ./noodles.nix
   ];
 
   networking.firewall = {
