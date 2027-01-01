@@ -13,5 +13,10 @@ in {
 
   systemd.services.sing-box.restartTriggers = ["${secret.file}"];
 
+  networking.firewall = {
+    allowedTCPPorts = [80 443];
+    allowedUDPPorts = [80 443];
+  };
+
   environment.systemPackages = [pkgs.sing-box];
 }
