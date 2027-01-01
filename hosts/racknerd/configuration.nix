@@ -21,7 +21,7 @@
   networking.firewall = {
     enable = true;
     allowedTCPPorts = [80 443];
-    allowedUDPPorts = [80 443 3478 41641 34030 19132];
+    allowedUDPPorts = [80 443 3478 41641 34030];
   };
 
   services.tailscale.relayServerPort = 34030;
